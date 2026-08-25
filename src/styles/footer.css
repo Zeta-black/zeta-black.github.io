@@ -1,0 +1,44 @@
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2.3rem;
+  background: rgba(12, 12, 14, 0.55);
+  /* No backdrop-filter here on purpose. There are a dozen of these on the
+     page and the starfield behind them animates, so blurring the backdrop
+     forces every one of them to re-rasterise on every scroll frame. A solid
+     surface costs nothing and reads the same over a dark background. */
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.footer-sep {
+  margin-inline: 0.7ch;
+  opacity: 0.5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+}
+
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease);
+}
+.footer-links a:hover {
+  color: var(--accent);
+}

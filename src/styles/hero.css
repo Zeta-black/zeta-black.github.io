@@ -1,0 +1,201 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h));
+  overflow: hidden;
+}
+
+/*
+ * Signal traces. The site opened with these and they are still the right
+ * thing here: four sines at wavelengths that divide the tile, drawn at 200%
+ * width and slid left by half so the loop cannot be seen, each on its own
+ * duration so they drift in and out of phase.
+ */
+.scope {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* faint graticule, masked to a soft ellipse so it never reaches the edges */
+.scope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 55% 55%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 68% at 55% 55%, #000 25%, transparent 78%);
+}
+
+.scope-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  /*
+   * Held back over the left third, where the name and the copy sit, and at
+   * full strength on the right where there is room for them. Without this a
+   * trace runs straight through the name.
+   */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 16%,
+    rgba(0, 0, 0, 0.7) 30%,
+    #000 46%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 16%,
+    rgba(0, 0, 0, 0.7) 30%,
+    #000 46%
+  );
+}
+
+.wave {
+  fill: none;
+  stroke-width: 2;
+}
+.wave-1 {
+  stroke: var(--accent);
+  opacity: 0.5;
+  animation: wave-flow 19s linear infinite;
+}
+.wave-2 {
+  stroke: var(--accent-2);
+  opacity: 0.3;
+  animation: wave-flow 31s linear infinite;
+}
+.wave-3 {
+  stroke: var(--accent-3);
+  opacity: 0.22;
+  animation: wave-flow 13s linear infinite;
+}
+.wave-4 {
+  stroke: var(--accent-hover);
+  opacity: 0.16;
+  stroke-width: 1.4;
+  animation: wave-flow 24s linear infinite;
+}
+
+@keyframes wave-flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
+
+/* fade the hero into the sections below it */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: 3rem 5rem;
+}
+
+.hero-pre {
+  margin-bottom: 1.3rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  animation: hero-rise 0.75s var(--ease-out) 0.05s backwards;
+}
+.hero-pre-mark {
+  color: var(--accent-2);
+}
+
+.hero-name {
+  margin-bottom: 1.35rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.7rem, 8.6vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+/* each line rises out of its own clip, so the name assembles rather than fades */
+.hero-name-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-name-line {
+  display: block;
+  animation: hero-name-in 1.05s var(--ease-out) backwards;
+}
+
+@keyframes hero-name-in {
+  from {
+    transform: translateY(102%) rotate(1.6deg);
+    filter: blur(9px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.hero-headline {
+  max-width: 34ch;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: var(--text);
+  animation: hero-rise 0.8s var(--ease-out) 0.34s backwards;
+}
+
+.hero-focus {
+  margin-bottom: 2.3rem;
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 1.6vw, 0.93rem);
+  color: var(--text-secondary);
+  animation: hero-rise 0.8s var(--ease-out) 0.44s backwards;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  animation: hero-rise 0.8s var(--ease-out) 0.54s backwards;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-inner {
+    padding-block: 2.5rem 3.5rem;
+  }
+}

@@ -1,0 +1,161 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  /*
+   * Cards size to their own content. Stretching them to match the tallest in
+   * the row leaves a card with no screenshot standing empty while its
+   * neighbour fills, and `margin-top: auto` on the actions then pushes the
+   * buttons all the way down into that void.
+   */
+  align-items: start;
+}
+
+.cards-narrow {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.cards > * {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* No backdrop-filter here on purpose. There are a dozen of these on the
+     page and the starfield behind them animates, so blurring the backdrop
+     forces every one of them to re-rasterise on every scroll frame. A solid
+     surface costs nothing and reads the same over a dark background. */
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.95);
+}
+
+/*
+ * No fixed aspect here on purpose. Forcing every screenshot into the same box
+ * either letterboxes the wide ones or crops the readouts off the tall ones.
+ * Each image keeps its own ratio and the masonry absorbs the difference, so
+ * cards never carry empty bars. max-height is only a guard against an unusually
+ * tall image blowing a card out.
+ */
+.card-media {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-deep);
+}
+.card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s var(--ease-out);
+}
+.card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.card-title {
+  margin-bottom: 0.4rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.14rem;
+  line-height: 1.28;
+  color: #fff;
+}
+
+.card-context {
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--accent-2);
+}
+
+.card-summary {
+  margin-bottom: 1.1rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.card .tags {
+  margin-bottom: 1.3rem;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: auto;
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.icon-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 780px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- masonry ---------- */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+
+.masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  min-width: 0;
+}
+
+.masonry.is-single {
+  grid-template-columns: 1fr;
+}
+
+.masonry-item {
+  display: flex;
+  min-width: 0;
+}
+.masonry-item > * {
+  width: 100%;
+}

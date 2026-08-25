@@ -1,0 +1,135 @@
+/*
+ * The cursor only renders on a device with a real pointer, and the component
+ * refuses to mount otherwise, so nothing here can strand a touch user.
+ */
+
+.cursor-dot,
+.cursor-halo,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* the hard point, tracks closest to the real position */
+.cursor-dot {
+  z-index: 9999;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lamp);
+  opacity: 0;
+  transition:
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    background 0.3s var(--ease-out),
+    opacity 0.25s linear;
+}
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+.cursor-dot.is-engaged {
+  width: 4px;
+  height: 4px;
+  background: var(--lamp-hot);
+}
+.cursor-dot.is-down {
+  width: 14px;
+  height: 14px;
+  background: var(--lamp-hot);
+}
+
+/* soft warmth trailing behind, gives the pointer some mass */
+.cursor-halo {
+  z-index: 9998;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 71, 0.3), rgba(255, 179, 71, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.3s linear;
+}
+.cursor-halo.is-visible {
+  opacity: 1;
+}
+
+/*
+ * The boundary. Invisible until the pointer meets something interactive, then
+ * it travels onto that element and takes its shape.
+ */
+.cursor-ring {
+  z-index: 9997;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  opacity: 0;
+  transition:
+    opacity 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+.cursor-ring.is-locked {
+  opacity: 1;
+  border-color: rgba(255, 179, 71, 0.8);
+  box-shadow:
+    0 0 0 1px rgba(255, 179, 71, 0.09),
+    0 0 22px rgba(255, 179, 71, 0.24),
+    inset 0 0 18px rgba(255, 179, 71, 0.08);
+}
+
+/* corner ticks, so the boundary reads as a viewfinder rather than a plain box */
+.cursor-ring::before,
+.cursor-ring::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--lamp);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease) 0.06s;
+}
+.cursor-ring::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.cursor-ring::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: none;
+  border-top: none;
+}
+.cursor-ring.is-locked::before,
+.cursor-ring.is-locked::after {
+  opacity: 0.9;
+}
+
+/* hide the native cursor only while ours is mounted */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'],
+  body.has-custom-cursor summary,
+  body.has-custom-cursor [tabindex] {
+    cursor: none;
+  }
+
+  /* text fields keep a real caret */
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text;
+  }
+}
+
+/* the trail canvas, under every cursor part and over the page content */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  pointer-events: none;
+}

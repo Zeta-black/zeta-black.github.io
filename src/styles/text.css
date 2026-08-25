@@ -1,0 +1,45 @@
+/*
+ * Masked text reveal.
+ *
+ * One motion language shared by every heading: rise out of a clip, unblur,
+ * settle. Words are staggered by index so a line assembles left to right.
+ */
+.rt {
+  display: inline;
+}
+
+.rt-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* room for descenders, otherwise the clip shaves g and y */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.rt-word {
+  display: inline-block;
+  transform: translateY(105%) rotate(2deg);
+  filter: blur(6px);
+  opacity: 0;
+  transition:
+    transform 0.85s var(--ease-out),
+    filter 0.7s var(--ease-out),
+    opacity 0.55s var(--ease-out);
+  transition-delay: calc(var(--rt-i, 0) * 65ms);
+}
+
+.rt.is-in .rt-word {
+  transform: translateY(0) rotate(0deg);
+  filter: blur(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-word {
+    transform: none;
+    filter: none;
+    opacity: 1;
+    transition: none;
+  }
+}

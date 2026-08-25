@@ -1,0 +1,107 @@
+.exp-list {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.exp-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 1.6rem clamp(1.4rem, 3vw, 2rem);
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* No backdrop-filter here on purpose. There are a dozen of these on the
+     page and the starfield behind them animates, so blurring the backdrop
+     forces every one of them to re-rasterise on every scroll frame. A solid
+     surface costs nothing and reads the same over a dark background. */
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+/* accent rail down the left edge, brightens on hover */
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--accent), var(--accent-2));
+  opacity: 0.55;
+  transition: opacity 0.28s var(--ease);
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.95);
+}
+.exp-card:hover::before {
+  opacity: 1;
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.exp-company {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.exp-period {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.exp-role {
+  margin-bottom: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent-2);
+}
+
+.exp-summary {
+  max-width: 68ch;
+  margin-bottom: 1.1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.exp-card .tags {
+  margin-bottom: 1.1rem;
+}
+
+.exp-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4ch;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  transition: color 0.2s var(--ease);
+}
+.exp-more::after {
+  content: '→';
+  transition: transform 0.25s var(--ease-out);
+}
+.exp-card:hover .exp-more {
+  color: var(--accent);
+}
+.exp-card:hover .exp-more::after {
+  transform: translateX(4px);
+}
