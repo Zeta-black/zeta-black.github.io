@@ -31,7 +31,7 @@ export const projects: Project[] = [
     detail:
       'The input arrays arrive with speckle noise, Gaussian noise and half the resolution thrown away. The model is a NAFNet, about 25.7K parameters, with PixelShuffle upsampling taking 128x128 back up to 256x256. I trained it with a composite loss rather than plain L1: Charbonnier for pixel fidelity, a Sobel term so edges survive, and an FFT magnitude term to hold on to high frequency detail. On the held out split it reaches 0.747 SSIM and 27.72 dB PSNR, and it clears 400 .npy files in about 2.6 seconds on a T4. Keeping the model small was a deliberate call, since the evaluation runs on an H100 where throughput counts as much as the score.',
     tech: ['Python', 'PyTorch', 'CUDA', 'NVIDIA', 'NumPy', 'OpenCV', 'Google Colab'],
-    context: 'Built for the KLA SEMICON India 2026 hackathon. Submitted, result not announced yet.',
+    context: 'Developed for Semicon India 2026.',
     image: {
       src: 'images/projects/semiconductor-image-restoration.jpg',
       alt: 'Three panels: a noisy low resolution input, the restored output from the model, and the ground truth reference',
@@ -81,6 +81,23 @@ export const projects: Project[] = [
       },
     ],
     github: 'https://github.com/Zeta-black/zeta-black-alert-system',
+  },
+  {
+    id: 'qbind',
+    title: 'Q-BIND Select',
+    summary:
+      'Searches short peptide designs for computational predictions that favour PET over PE and PP.',
+    detail:
+      'Q-BIND Select enumerates 1,679,616 short peptide designs against a published Potts-model score, using exhaustive classical search as the proven reference. It also implements an XY-mixer QAOA in exact statevector simulation over the same objective. The project is explicit that its outputs are computational predictions only: no peptide has been synthesised, no quantum hardware is used, and it claims no quantum speedup.',
+    tech: ['Python', 'TypeScript', 'React', 'QAOA', 'QUBO'],
+    context: 'Q-Hack India 2026 · Grand Finale participant (Top 45 teams)',
+    github: 'https://github.com/Zeta-black/qbind',
+    document: {
+      src: 'documents/q-hack-india-2026-certificate.pdf',
+      preview: 'images/documents/q-hack-india-2026-certificate.png',
+      alt: 'Quantum Hack India 2026 certificate for Q-BIND Select',
+      label: 'View Q-Hack India 2026 certificate',
+    },
   },
   {
     id: 'task-planner-api',

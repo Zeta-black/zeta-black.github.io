@@ -27,6 +27,7 @@ export type Project = {
   /** only ever a repository that actually exists */
   github?: string
   demo?: string
+  document?: DocumentLink
 }
 
 export type Experience = {
@@ -85,4 +86,32 @@ export type Paper = {
   venue: string
   status: string
   note?: string
+}
+
+export type DocumentLink = {
+  src: string
+  /** Rendered from the supplied document so it can be inspected in-site. */
+  preview: string
+  alt: string
+  label: string
+}
+
+export type Patent = {
+  title: string
+  applicationNumber: string
+  filedOn: string
+  applicant: string
+  inventors: string
+  status: string
+}
+
+export type Conference = {
+  id: string
+  title: string
+  context: string
+  summary: string
+  detail: string[]
+  image?: Photo
+  gallery?: Photo[]
+  document?: DocumentLink
 }

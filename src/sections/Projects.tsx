@@ -67,7 +67,24 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
 export function Projects() {
   const [openId, setOpenId] = useState<string | null>(null)
+  const [documentViewer, setDocumentViewer] = useState(false)
+  const [zoomed, setZoomed] = useState(false)
   const current = projects.find((p) => p.id === openId) ?? null
+
+  const closeModal = () => {
+    if (documentViewer) {
+      setDocumentViewer(false)
+      setZoomed(false)
+      return
+    }
+    setOpenId(null)
+  }
+
+  const openProject = (id: string) => {
+    setOpenId(id)
+    setDocumentViewer(false)
+    setZoomed(false)
+  }
 
   return (
     <section className="section" id="projects">
@@ -84,7 +101,7 @@ export function Projects() {
           keyOf={(p) => p.id}
           render={(project) => (
             <Reveal>
-              <ProjectCard project={project} onOpen={() => setOpenId(project.id)} />
+              <ProjectCard project={project} onOpen={() => openProject(project.id)} />
             </Reveal>
           )}
         />
@@ -92,10 +109,28 @@ export function Projects() {
 
       <Modal
         open={current !== null}
-        onClose={() => setOpenId(null)}
+        onClose={closeModal}
         labelledBy="project-modal-title"
       >
-        {current && (
+        {current && documentViewer && current.document ? (
+          <div className="lightbox-view">
+            <p className="modal-context">{current.title}</p>
+            <h3 className="modal-title" id="project-modal-title">
+              Q-Hack India 2026 certificate
+            </h3>
+            <div className={zoomed ? 'lightbox-image is-zoomed' : 'lightbox-image'}>
+              <img src={asset(current.document.preview)} alt={current.document.alt} />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={() => setDocumentViewer(false)}>
+                Back to project
+              </button>
+              <button className="btn btn-primary" onClick={() => setZoomed((value) => !value)}>
+                {zoomed ? 'Reset zoom' : 'Zoom certificate'}
+              </button>
+            </div>
+          </div>
+        ) : current && (
           <>
             {current.award && (
               <span className="pill pill-award">
@@ -139,6 +174,34 @@ export function Projects() {
                 </li>
               ))}
             </ul>
+
+            {current.document && (
+              <>
+                <h4 className="modal-sub">Certificate</h4>
+                <button
+                  className="certificate-preview"
+                  onClick={() => {
+                    setDocumentViewer(true)
+                    setZoomed(false)
+                  }}
+                  aria-label={`Open ${current.document.label}`}
+                >
+                  <img src={asset(current.document.preview)} alt={current.document.alt} loading="lazy" decoding="async" />
+                  <span>Click to inspect certificate</span>
+                </button>
+                <div className="modal-actions">
+                  <button
+                    className="btn btn-ghost"
+                    onClick={() => {
+                      setDocumentViewer(true)
+                      setZoomed(false)
+                    }}
+                  >
+                    {current.document.label}
+                  </button>
+                </div>
+              </>
+            )}
 
             {(current.github || current.demo) && (
               <div className="modal-actions">

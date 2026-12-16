@@ -15,8 +15,33 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
+.conference-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.conference-cards .reveal,
+.conference-cards .conference-card {
+  height: 100%;
+}
+
+.conference-card > .conference-carousel {
+  margin-top: 0;
+}
+
+.conference-card > .conference-carousel .conference-viewport {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.conference-card > .conference-carousel .conference-controls {
+  padding: 0 1.5rem;
+}
+
 .cards > * {
   display: flex;
+  min-width: 0;
 }
 
 .card {
